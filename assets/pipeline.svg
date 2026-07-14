@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif" role="img" aria-label="jobsearch-engine pipeline: sources to read every JD to gates to fit score to ghost flags to ranked shortlist to tailored resume with 2-parser check; you do the applying.">
+  <rect x="0" y="0" width="920" height="300" rx="16" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="919" height="299" rx="16" fill="none" stroke="#e5e7eb"/>
+  <text x="32" y="42" font-size="20" font-weight="700" fill="#1f2328">jobsearch<tspan fill="#0f766e">-</tspan>engine</text>
+  <text x="32" y="64" font-size="13" fill="#5b636e">Reads every job description, ranks how well each fits you, tailors a resume, and hands you the shortlist. You do the applying.</text>
+
+  <!-- arrow marker -->
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/></marker>
+    <style>.n{fill:#f7f8fa;stroke:#0f766e;stroke-width:1.5}.t{font-size:12.5px;font-weight:600;fill:#0f766e}.s{font-size:10.5px;fill:#5b636e}.l{stroke:#94a3b8;stroke-width:1.5}</style>
+  </defs>
+
+  <!-- row 1: pull -> read -> gates -> fit -->
+  <g>
+    <rect class="n" x="32"  y="96" width="150" height="58" rx="10"/>
+    <text class="t" x="107" y="120" text-anchor="middle">Pull sources</text>
+    <text class="s" x="107" y="138" text-anchor="middle">LinkedIn, boards &amp; ATS feeds</text>
+
+    <rect class="n" x="222" y="96" width="150" height="58" rx="10"/>
+    <text class="t" x="297" y="120" text-anchor="middle">Read every JD</text>
+    <text class="s" x="297" y="138" text-anchor="middle">reads the content</text>
+
+    <rect class="n" x="412" y="96" width="150" height="58" rx="10"/>
+    <text class="t" x="487" y="120" text-anchor="middle">Gates</text>
+    <text class="s" x="487" y="138" text-anchor="middle">location · salary · industry</text>
+
+    <rect class="n" x="602" y="96" width="150" height="58" rx="10"/>
+    <text class="t" x="677" y="120" text-anchor="middle">Fit score</text>
+    <text class="s" x="677" y="138" text-anchor="middle">local embeddings + keyword</text>
+
+    <line class="l" x1="182" y1="125" x2="220" y2="125" marker-end="url(#a)"/>
+    <line class="l" x1="372" y1="125" x2="410" y2="125" marker-end="url(#a)"/>
+    <line class="l" x1="562" y1="125" x2="600" y2="125" marker-end="url(#a)"/>
+    <line class="l" x1="752" y1="125" x2="790" y2="125" marker-end="url(#a)"/>
+    <path class="l" d="M810,125 v40 h-728 v22" fill="none" marker-end="url(#a)"/>
+  </g>
+
+  <!-- row 2: ghost -> ranked -> tailor -> check -->
+  <g>
+    <rect class="n" x="32"  y="200" width="150" height="58" rx="10"/>
+    <text class="t" x="107" y="224" text-anchor="middle">Ghost flags</text>
+    <text class="s" x="107" y="242" text-anchor="middle">aggregator · staffing · stale</text>
+
+    <rect class="n" x="222" y="200" width="150" height="58" rx="10"/>
+    <text class="t" x="297" y="224" text-anchor="middle">Ranked shortlist</text>
+    <text class="s" x="297" y="242" text-anchor="middle">tracker + email digest</text>
+
+    <rect class="n" x="412" y="200" width="150" height="58" rx="10"/>
+    <text class="t" x="487" y="224" text-anchor="middle">Tailor resume</text>
+    <text class="s" x="487" y="242" text-anchor="middle">draft &#8594; reviewer pass</text>
+
+    <rect class="n" x="602" y="200" width="150" height="58" rx="10"/>
+    <text class="t" x="677" y="224" text-anchor="middle">2-parser check</text>
+    <text class="s" x="677" y="242" text-anchor="middle">delivered PDF is readable</text>
+
+    <line class="l" x1="182" y1="229" x2="220" y2="229" marker-end="url(#a)"/>
+    <line class="l" x1="372" y1="229" x2="410" y2="229" marker-end="url(#a)"/>
+    <line class="l" x1="562" y1="229" x2="600" y2="229" marker-end="url(#a)"/>
+  </g>
+
+  <!-- draft-only stamp -->
+  <g transform="translate(786,196)">
+    <rect x="0" y="0" width="106" height="66" rx="10" fill="#0f766e14" stroke="#0f766e" stroke-dasharray="3 3"/>
+    <text x="53" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">you apply</text>
+    <text x="53" y="48" text-anchor="middle" font-size="10.5" fill="#5b636e">it never submits</text>
+  </g>
+</svg>

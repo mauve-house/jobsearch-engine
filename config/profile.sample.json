@@ -1,0 +1,51 @@
+{
+  "_sample": true,
+  "name": "Jordan Rivera",
+  "headline": "Senior Software Engineer",
+  "location": "Austin, TX",
+  "phone": "(555) 123-4567",
+  "email": "jordan.rivera@example.com",
+  "linkedin": "linkedin.com/in/jordan-rivera",
+  "workAuth": "US Citizen",
+  "yearsExperience": "10+",
+  "summaryFacts": "10+ years building and shipping web applications and backend services. Led teams of 3 to 8 engineers, owned services end to end, and cared about test automation and delivery quality. Comfortable across the stack and hands-on with cloud infrastructure. Only real, verifiable experience belongs here; the summary writer may rephrase and emphasize it but never invent beyond it.",
+  "experience": [
+    {
+      "title": "Senior Software Engineer",
+      "org": "Acme Corp, Austin, TX",
+      "dates": "2021 to 2026",
+      "bullets": [
+        "Led a team of 6 engineers building a payments platform that processes millions of transactions a month.",
+        "Introduced CI/CD and automated testing that cut release time from days to hours and reduced production incidents."
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "org": "Globex, Remote",
+      "dates": "2018 to 2021",
+      "bullets": [
+        "Built and owned backend microservices in Go and Python behind a React frontend.",
+        "Set up integration and end-to-end test suites and mentored two junior engineers."
+      ]
+    },
+    {
+      "title": "Junior Software Engineer",
+      "org": "Initech, Austin, TX",
+      "dates": "2015 to 2018",
+      "bullets": [
+        "Shipped features across a Node.js and React web application and fixed defects across the stack."
+      ]
+    }
+  ],
+  "skills": {
+    "Languages": "JavaScript, TypeScript, Python, Go, SQL",
+    "Frameworks and Runtimes": "React, Node.js, Express, Next.js",
+    "Infrastructure": "AWS, Docker, Kubernetes, PostgreSQL, Redis",
+    "Practices": "CI/CD, Test Automation, Agile, Code Review, Observability"
+  },
+  "education": [
+    "B.S. Computer Science - University of Texas at Austin"
+  ],
+  "certifications": [],
+  "volunteer": []
+}

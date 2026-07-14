@@ -1,0 +1,33 @@
+{
+  "location": {
+    "remoteOk": true,
+    "metroKeywords": ["austin", "round rock", "\\btx\\b"],
+    "excludeForeign": true
+  },
+  "tracks": [
+    {
+      "id": "swe",
+      "label": "Software Engineer",
+      "enabled": true,
+      "angle": "hands-on backend and platform engineering, shipping and scaling services",
+      "keywords": ["Software Engineer", "Backend Engineer", "Full Stack Engineer", "Platform Engineer"],
+      "titleInclude": "engineer|developer|swe",
+      "titleExclude": "sales|marketing|hardware|mechanical|electrical|clinical|manufacturing",
+      "levelCeiling": "any",
+      "salaryFloor": 120000,
+      "topN": 20
+    },
+    {
+      "id": "em",
+      "label": "Engineering Manager",
+      "enabled": false,
+      "angle": "engineering leadership: scaling teams, owning delivery and the SDLC, operating models",
+      "keywords": ["Engineering Manager", "Software Engineering Manager", "Development Manager"],
+      "titleInclude": "engineering manager|software engineering manager|development manager",
+      "titleExclude": "sales|marketing|hardware|mechanical|electrical|clinical|manufacturing|\\bvp\\b|\\bdirector\\b",
+      "levelCeiling": "manager",
+      "salaryFloor": 150000,
+      "topN": 20
+    }
+  ]
+}

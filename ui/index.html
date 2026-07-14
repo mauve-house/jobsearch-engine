@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jobsearch-engine</title>
+<style>
+  :root{ --bg:#f7f8fa; --card:#fff; --ink:#1f2328; --muted:#5b636e; --line:#e5e7eb; --accent:#0f766e; --accent-soft:#0f766e14; --good:#15803d; --bad:#b91c1c; --star:#e0a400; --applied:#7c3aed; --new:#2563eb; --warn:#b45309; --warn-bg:#f59e0b22; --shadow:0 1px 3px #0000000f; }
+  @media (prefers-color-scheme:dark){ :root{ --bg:#0e1116; --card:#161b22; --ink:#e6edf3; --muted:#8b949e; --line:#2a2f37; --accent:#2dd4bf; --accent-soft:#2dd4bf1a; --good:#3fb950; --bad:#f85149; --star:#f5c518; --applied:#bc8cff; --new:#58a6ff; --warn:#fbbf24; --warn-bg:#f59e0b2e; --shadow:none; } }
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{padding:14px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:22px;position:sticky;top:0;background:var(--bg);z-index:6}
+  h1{font-size:16px;margin:0} h1 .dot{color:var(--accent)}
+  nav{display:flex;gap:4px} nav button{border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13.5px} nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .env{margin-left:auto;font-size:12px;color:var(--muted)} .env .ok{color:var(--good)} .env .no{color:var(--bad)}
+  main{max-width:980px;margin:0 auto;padding:22px 26px 80px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .card h2{font-size:14px;margin:0 0 4px} .card .hint{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+  label{display:block;font-size:12px;color:var(--ink);font-weight:700;margin:11px 0 3px;text-transform:uppercase;letter-spacing:.03em}
+  .fh{font-size:11.5px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;margin:2px 0 4px}
+  input,textarea,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px}
+  input[readonly]{color:var(--muted);background:var(--accent-soft);cursor:default}
+  textarea{resize:vertical;min-height:52px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px} .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .item{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:10px 0;position:relative;background:var(--bg)}
+  .item .del{position:absolute;top:8px;right:10px;color:var(--muted);cursor:pointer;font-size:16px} .item .del:hover{color:var(--bad)}
+  button.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:13px} button.btn:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  button.add{border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);width:100%;margin-top:8px;font-weight:600;padding:9px}
+  .pathrow{display:flex;gap:12px;align-items:flex-end;margin:12px 0} .pathrow>div{flex:1} .pathrow button{white-space:nowrap;padding:8px 16px;height:36px}
+  .choice{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .saved{color:var(--good);font-size:12.5px;margin-left:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px} .chip{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:3px 10px;cursor:pointer;user-select:none;color:var(--muted)} .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  details{margin-top:8px} summary{cursor:pointer;color:var(--muted);font-size:12px}
+  .runbtns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .log{background:#0b0e13;color:#c9d3df;border-radius:9px;padding:12px 14px;font:12px/1.5 ui-monospace,Menlo,monospace;height:280px;overflow:auto;white-space:pre-wrap;border:1px solid var(--line)}
+  .code{font:12px ui-monospace,Menlo,monospace;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:5px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:820px} th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.03em;cursor:pointer} td.tt{white-space:normal;min-width:180px} a{color:var(--accent)}
+  .fitbar{height:4px;border-radius:3px;background:var(--accent);margin-top:3px;max-width:60px}
+  .acts{display:flex;gap:10px;font-size:17px} .star,.app,.hide{cursor:pointer} .star:focus-visible,.app:focus-visible,.hide:focus-visible,.chip:focus-visible,.del:focus-visible,th:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px} .star{color:var(--muted)} .star.on{color:var(--star)} .app{color:var(--muted);font-weight:700} .app.on{color:var(--applied);font-weight:900;font-size:19px} .hide{color:var(--muted);font-size:15px}
+  tr.appliedRow td:first-child{box-shadow:inset 4px 0 var(--applied)}
+  tr.picked{background:var(--accent-soft)}
+  .badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px;margin-left:6px} .b-app{background:#7c3aed22;color:var(--applied)} .b-new{background:#2563eb22;color:var(--new)}
+  .seen{color:var(--muted);font-size:11.5px}
+  .flag{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px;background:var(--warn-bg);color:var(--warn);margin:0 3px 2px 0}
+  .legend{font-size:11.5px;color:var(--muted);margin:8px 2px 0}
+  .sub{color:var(--muted);font-size:12.5px;margin:2px 0 0}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+  .stat b{font-size:16px} .stat span{color:var(--muted);font-size:10.5px;display:block;text-transform:uppercase;letter-spacing:.04em}
+  label.ck{display:inline-flex;gap:5px;align-items:center;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none} label.ck input{width:auto}
+  .rng{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:12.5px} .rng input{width:90px;vertical-align:middle}
+  .track{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--accent-soft);color:var(--accent)}
+  .ctrls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .ctrls input[type=search]{flex:1;min-width:160px} .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden} .seg button{border:0;background:transparent;color:var(--muted);padding:6px 11px;cursor:pointer;font-size:12.5px} .seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .tabpage{display:none} .tabpage.on{display:block} .muted{color:var(--muted)} .sp{height:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>jobsearch<span class="dot">-</span>engine</h1>
+  <nav role="tablist" aria-label="Sections"><button data-tab="setup" class="on" role="tab" aria-selected="true">Setup</button><button data-tab="search" role="tab" aria-selected="false">Search</button><button data-tab="tracker" role="tab" aria-selected="false">Tracker</button></nav>
+  <div class="env" id="env">…</div>
+</header>
+<main>
+
+  <!-- SETUP -->
+  <section class="tabpage on" id="tab-setup">
+    <div class="card" id="ws-card">
+      <h2>Folders</h2>
+      <p class="hint">Pick where your files live. The paths are saved and reused, change them here any time.</p>
+      <div class="pathrow"><div><label>Materials in</label><div class="fh">where you drop your current resume &amp; portfolio (used as context and to auto-fill your profile). Click Browse, or type a path.</div><input id="path-materials" placeholder="not set" onchange="setPath('materials',this.value)"></div><button class="btn" onclick="pick('materials')">Browse…</button></div>
+      <div class="pathrow"><div><label>Resumes out</label><div class="fh">generated tailored resumes are saved here</div><input id="path-resumes" placeholder="not set" onchange="setPath('resumes',this.value)"></div><button class="btn" onclick="pick('resumes')">Browse…</button></div>
+      <div class="pathrow"><div><label>Tracker</label><div class="fh">your roles + status (tracker.csv) live here</div><input id="path-tracker" placeholder="not set" onchange="setPath('tracker',this.value)"></div><button class="btn" onclick="pick('tracker')">Browse…</button></div>
+      <div class="fh" id="path-info"></div>
+    </div>
+
+    <div class="card">
+      <h2>Anthropic API key</h2>
+      <p class="hint">Used to tailor your resume to each posting (the AI writes a job-matched summary and rephrases your experience bullets) and to auto-fill your profile from a resume. <b>Without a key the app runs fully offline</b> and does everything else: it still searches, reads every JD, scores fit, flags ghosts, tracks, and builds an untuned resume from your profile.</p>
+      <div class="row"><div class="fh" id="key-status" style="flex:1"></div><button class="btn" style="padding:5px 12px;font-size:12.5px" onclick="refreshEnv()">Re-check</button></div>
+      <details style="margin-top:6px">
+        <summary>How to set it &mdash; it is never typed into or sent through this page</summary>
+        <p class="hint" style="margin-top:8px">The engine reads your key from the environment, so it never travels through this browser. Pick one:</p>
+        <ol class="hint" style="margin:0 0 0 20px;padding:0">
+          <li>Put <span class="code">ANTHROPIC_API_KEY=sk-ant-...</span> in <span class="code">config/user/.env</span> (read live, no restart), then click Re-check.</li>
+          <li>Or export it before <span class="code">npm start</span>: <span class="code">export ANTHROPIC_API_KEY=sk-ant-...</span> (macOS/Linux) or <span class="code">set ANTHROPIC_API_KEY=sk-ant-...</span> (Windows).</li>
+        </ol>
+        <p class="hint" style="margin-top:8px">Get a key at <span class="code">console.anthropic.com</span>; it is billed to you.</p>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Email digest <span class="muted" style="font-size:12px;font-weight:400">(optional, off by default)</span></h2>
+      <p class="hint">Email yourself the ranked shortlist instead of only viewing the Tracker. Set it up here, or add the same <span class="code">SMTP_*</span> lines to <span class="code">config/user/.env</span> yourself.</p>
+      <details>
+        <summary>Set up email</summary>
+        <p class="hint" style="margin-top:8px">SMTP is your email provider's outgoing-mail server. For Gmail, create an <b>app password</b> at <span class="code">myaccount.google.com/apppasswords</span> and use host <span class="code">smtp.gmail.com</span>, port <span class="code">465</span>. Stored only in your local <span class="code">.env</span>, sent from your account.</p>
+        <div class="grid">
+          <div><label for="smtp-host">SMTP host</label><input id="smtp-host" autocomplete="off" placeholder="smtp.gmail.com"></div>
+          <div><label for="smtp-port">Port</label><input id="smtp-port" autocomplete="off" inputmode="numeric" placeholder="465"></div>
+          <div><label for="smtp-user">SMTP user</label><input id="smtp-user" autocomplete="off" placeholder="you@gmail.com"></div>
+          <div><label for="smtp-pass">SMTP password (app password)</label><input id="smtp-pass" type="password" autocomplete="new-password" placeholder="app password"></div>
+          <div><label for="digest-to">Send digest to</label><input id="digest-to" autocomplete="off" placeholder="you@gmail.com"></div>
+        </div>
+        <div class="sp"></div><button class="btn primary" onclick="saveEmail()">Save email settings</button><span class="saved" id="email-saved"></span>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Your profile</h2>
+      <p class="hint">The only place your real experience lives. Resumes are built from it; the writer may rephrase and emphasize, never invent beyond it.</p>
+      <div class="choice" id="pf-choice">
+        <span class="muted">How do you want to build it?</span>
+        <button class="btn" id="pf-btn-auto" onclick="parseFromMaterials()">Auto-fill from my materials</button>
+        <button class="btn" id="pf-btn-manual" onclick="enterManually()">Enter it manually</button>
+      </div>
+      <div class="fh" id="pf-choice-msg" style="margin-bottom:8px"></div>
+      <div id="pf-form" style="display:none">
+      <div class="grid">
+        <div><label>Name</label><input id="pf-name"></div>
+        <div><label>Headline</label><div class="fh">e.g. "Senior Software Engineer" — your target title</div><input id="pf-headline"></div>
+        <div><label>Location</label><input id="pf-location"></div>
+        <div><label>Phone</label><input id="pf-phone"></div>
+        <div><label>Email</label><input id="pf-email"></div>
+        <div><label>LinkedIn</label><input id="pf-linkedin"></div>
+        <div><label>Work authorization</label><input id="pf-workAuth"></div>
+        <div><label>Years of experience</label><input id="pf-yearsExperience"></div>
+      </div>
+      <label>Summary facts</label><div class="fh">A few plain sentences the AI draws on. Real, verifiable experience only.</div><textarea id="pf-summaryFacts"></textarea>
+      <label>Experience</label><div class="fh">Newest first. Bullets: one achievement per line, with numbers where you have them.</div>
+      <div id="pf-experience"></div><button class="btn add" onclick="addExp()">+ add role</button>
+      <label>Skills</label><div class="fh">Group by category; these become the resume's skills block (kept verbatim).</div>
+      <div id="pf-skills"></div><button class="btn add" onclick="addSkill()">+ add category</button>
+      <div class="grid"><div><label>Education (one per line)</label><textarea id="pf-education"></textarea></div><div><label>Certifications (one per line)</label><textarea id="pf-certifications"></textarea></div></div>
+      <label>Volunteer (one per line)</label><textarea id="pf-volunteer"></textarea>
+      <div class="sp"></div><button class="btn primary" onclick="saveProfile()">Save profile</button><span class="saved" id="pf-saved"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Search preferences</h2>
+      <p class="hint">Which roles to look for and where. The technical filters are generated for you from what you type.</p>
+      <div class="grid"><div><label>Home metro</label><div class="fh">City/state words that count as "local" (comma-separated). Anything remote-US is always kept.</div><input id="tr-metro"></div>
+      <div><label>Location rule</label><div class="row" style="margin-top:5px"><label style="margin:0;text-transform:none"><input type="checkbox" id="tr-remoteOk" style="width:auto"> include remote</label><label style="margin:0;text-transform:none"><input type="checkbox" id="tr-excludeForeign" style="width:auto"> drop non-US remote</label></div></div></div>
+      <label>Tracks</label><div class="fh">Each track is one saved search that comes back as its own ranked list.</div>
+      <div id="tr-tracks"></div><button class="btn add" onclick="addTrack()">+ add track</button>
+      <div class="sp"></div><button class="btn primary" onclick="saveTracks()">Save preferences</button><span class="saved" id="tr-saved"></span>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="tabpage" id="tab-search">
+    <div class="card"><h2>Run a search</h2><p class="hint">Pull &rarr; read every JD &rarr; score fit &rarr; rank. Nothing is submitted, you apply. Results go to the Tracker tab.</p><div class="runbtns" id="runbtns"></div></div>
+    <div class="card"><h2>Tailor one resume from a link</h2><p class="hint">Paste a posting URL (LinkedIn / Greenhouse / Lever / Ashby / careers page). It reads the JD and writes a tailored resume into <span class="code">resumes/</span>.</p><div class="row"><input id="gen-url" placeholder="https://…job posting…" style="flex:1"><select id="gen-track" style="width:150px"></select><button class="btn primary" onclick="generate()">Generate</button></div></div>
+    <div class="card"><h2>Email me the shortlist</h2><p class="hint">Send the current ranked list (skips applied and hidden) to your inbox. Set up Email in the Setup tab first.</p><div class="row"><select id="dig-track" style="width:180px"></select><button class="btn primary" onclick="sendDigest()">Send digest</button></div></div>
+    <div class="card"><h2>Log</h2><div class="log" id="log">idle.</div></div>
+  </section>
+
+  <!-- TRACKER -->
+  <section class="tabpage" id="tab-tracker">
+    <div class="card">
+      <h2>Tracker <span class="muted" id="trk-count"></span></h2>
+      <div class="sub" id="trk-sub">Every role the engine surfaced, kept across days. ★ = interested, ✓ = applied, ✕ = hide.</div>
+      <div class="stats" id="trk-stats"></div>
+      <div class="ctrls">
+        <input type="search" id="trk-q" aria-label="Search roles by title, company, or location" placeholder="Search title / company / location…">
+        <div class="seg" id="trk-trackSeg"><button data-v="all" class="on">All</button></div>
+        <div class="seg" id="trk-typeSeg"><button data-v="direct">Direct</button><button data-v="staffing">Staffing</button><button data-v="all" class="on">Both</button></div>
+        <div class="seg" id="trk-wtSeg"><button data-v="all" class="on">Any</button><button data-v="Remote">Remote</button><button data-v="Hybrid">Hybrid</button><button data-v="Onsite">Onsite</button></div>
+        <span class="rng">Fit ≥ <input type="range" id="trk-minfit" aria-label="Minimum fit score" min="0" max="100" value="0"><b id="trk-minfitv">0</b></span>
+        <label class="ck"><input type="checkbox" id="trk-newOnly"> new only</label>
+        <label class="ck"><input type="checkbox" id="trk-hideApplied"> hide applied</label>
+        <label class="ck"><input type="checkbox" id="trk-onlyRes"> has resume</label>
+        <label class="ck"><input type="checkbox" id="trk-onlyStar"> ★ only</label>
+        <label class="ck"><input type="checkbox" id="trk-showHidden"> show hidden</label>
+      </div>
+      <div style="overflow-x:auto"><table id="trk-tbl"><thead><tr><th></th><th data-k="fit" class="sorted">Fit</th><th data-k="track">Track</th><th>Notes</th><th data-k="salaryMax">$max</th><th data-k="src">Source</th><th data-k="title">Title</th><th data-k="company">Company</th><th data-k="location">Location</th><th data-k="firstSeen">First seen</th><th>Resume</th><th>Apply</th></tr></thead><tbody id="trk-rows"><tr><td colspan=12 class="muted">No roles yet. Run a search.</td></tr></tbody></table></div>
+      <div class="legend">Notes column: work type &middot; <b>sem</b> = local semantic-fit score (needs <span class="code">@xenova/transformers</span>; off with <span class="code">SEMANTIC=0</span>) &middot; <span class="flag">STAFFING</span> / <span class="flag">AGGREGATOR</span> and other yellow flags = legitimacy signals worth a second look.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const api = (u, opt) => fetch(u, opt).then(r => r.json());
+const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+let tracks = {}, status = {}, profileIsSample = false;
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-selected","false"); }); b.classList.add("on"); b.setAttribute("aria-selected","true");
+  document.querySelectorAll(".tabpage").forEach(x => x.classList.remove("on")); $("tab-" + b.dataset.tab).classList.add("on");
+  if (b.dataset.tab === "tracker") loadTracker();
+  if (b.dataset.tab === "setup") loadPaths();
+});
+
+function refreshEnv(){ api("/api/env").then(e => { const key=e.ANTHROPIC_API_KEY?'<span class="ok">✓ API key</span>':'<span class="muted">offline mode</span>'; const mail=e.SMTP?'<span class="ok">✓ email</span>':'<span class="muted">email optional</span>'; $("env").innerHTML = key+" · "+mail; if($("key-status")) $("key-status").innerHTML = e.ANTHROPIC_API_KEY ? '<span style="color:var(--good)">✓ key detected: AI-tuned summaries and bullets are on</span>' : '<span style="color:var(--muted)">Running offline (no key). Search, fit, ghost flags, and the tracker all work. You get an untuned resume built from your profile, with no AI summary or bullet tailoring.</span>'; }); }
+refreshEnv();
+function saveEmail(){ const g=id=>$(id).value.trim(); const map={SMTP_HOST:"smtp-host",SMTP_PORT:"smtp-port",SMTP_USER:"smtp-user",SMTP_PASS:"smtp-pass",DIGEST_TO:"digest-to"}; const b={}; for(const k in map){ const v=g(map[k]); if(v) b[k]=v; } if(!Object.keys(b).length){ $("email-saved").textContent="fill a field first"; setTimeout(()=>$("email-saved").textContent="",2000); return; } api("/api/env",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(r=>{ flash("email-saved",r.ok); $("smtp-pass").value=""; refreshEnv(); }); }
+function sendDigest(){ document.querySelector('nav button[data-tab="search"]').click(); stream("/api/digest",{track:$("dig-track")?$("dig-track").value:""}); }
+function loadPaths(){ api("/api/paths").then(d=>{ $("path-materials").value=d.paths.materials; $("path-resumes").value=d.paths.resumes; $("path-tracker").value=d.paths.tracker; $("path-info").textContent=`Materials: ${d.materials.length} file(s) · Resumes generated: ${d.resumes.length}`; }); }
+function setPath(which,val){ val=(val||"").trim(); if(!val)return; const set={}; set[which]=val; api("/api/paths",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(set)}).then(loadPaths); }
+function pick(which){ $("path-info").textContent="opening folder picker (look for the dialog)…"; api("/api/pickfolder",{method:"POST"}).then(r=>{ if(r.path){ setPath(which,r.path); } else { $("path-info").textContent=(r.error||"cancelled")+" — you can also type the path directly in the box."; } }); }
+function showProfileForm(show){ $("pf-form").style.display=show?"block":"none"; }  /* keep the choice bar visible so you can switch anytime */
+function parseFromMaterials(){ showProfileForm(false); setChoice("auto"); $("pf-choice-msg").textContent="reading your materials…"; api("/api/parse-profile",{method:"POST"}).then(r=>{ if(r.profile){ profileIsSample=false; fillProfile(r.profile); showProfileForm(true); $("pf-choice-msg").textContent="Auto-filled from: "+(r.source||"your files")+". Review, edit, then Save."; } else { showProfileForm(false); $("pf-choice-msg").textContent="⚠ "+(r.error||"could not parse — click Enter it manually"); } }); }
+function enterManually(){ setChoice("manual"); if(profileIsSample){ fillProfile({}); if(!$("pf-experience").children.length)addExp(); if(!$("pf-skills").children.length)addSkill(); profileIsSample=false; $("pf-choice-msg").textContent="Fill in your own details below."; } else { $("pf-choice-msg").textContent=""; } showProfileForm(true); }
+function setChoice(which){ document.querySelectorAll("#pf-choice button").forEach(b=>b.classList.remove("primary")); const b=document.getElementById(which==="auto"?"pf-btn-auto":"pf-btn-manual"); if(b)b.classList.add("primary"); }
+
+// ---- profile ----
+function addExp(e={}){ const d=document.createElement("div"); d.className="item"; d.innerHTML=`<span class="del" role="button" tabindex="0" aria-label="Remove" onclick="this.parentNode.remove()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.parentNode.remove()}">✕</span><div class="grid"><div><label>Title</label><input class="e-title" value="${esc(e.title)}"></div><div><label>Org / location</label><input class="e-org" value="${esc(e.org)}"></div></div><label>Dates</label><input class="e-dates" value="${esc(e.dates)}"><label>Bullets (one per line)</label><textarea class="e-bullets">${esc((e.bullets||[]).join("\n"))}</textarea>`; $("pf-experience").appendChild(d); }
+function addSkill(cat="",terms=""){ const d=document.createElement("div"); d.className="item"; d.innerHTML=`<span class="del" role="button" tabindex="0" aria-label="Remove" onclick="this.parentNode.remove()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.parentNode.remove()}">✕</span><label>Category</label><input class="s-cat" value="${esc(cat)}"><label>Terms (comma-separated)</label><textarea class="s-terms">${esc(terms)}</textarea>`; $("pf-skills").appendChild(d); }
+function fillProfile(p){ for(const k of ["name","headline","location","phone","email","linkedin","workAuth","yearsExperience","summaryFacts"]) $("pf-"+k).value=p[k]||""; $("pf-education").value=(p.education||[]).join("\n"); $("pf-certifications").value=(p.certifications||[]).join("\n"); $("pf-volunteer").value=(p.volunteer||[]).join("\n"); $("pf-experience").innerHTML=""; (p.experience||[]).forEach(addExp); $("pf-skills").innerHTML=""; Object.entries(p.skills||{}).forEach(([c,t])=>addSkill(c,t)); }
+function collectProfile(){ const p={}; for(const k of ["name","headline","location","phone","email","linkedin","workAuth","yearsExperience","summaryFacts"]) p[k]=$("pf-"+k).value.trim(); const lines=id=>$(id).value.split("\n").map(x=>x.trim()).filter(Boolean); p.education=lines("pf-education"); p.certifications=lines("pf-certifications"); p.volunteer=lines("pf-volunteer"); p.experience=[...$("pf-experience").children].map(d=>({title:d.querySelector(".e-title").value.trim(),org:d.querySelector(".e-org").value.trim(),dates:d.querySelector(".e-dates").value.trim(),bullets:d.querySelector(".e-bullets").value.split("\n").map(x=>x.trim()).filter(Boolean)})); p.skills={}; [...$("pf-skills").children].forEach(d=>{const c=d.querySelector(".s-cat").value.trim(); if(c) p.skills[c]=d.querySelector(".s-terms").value.replace(/\s+/g," ").trim();}); return p; }
+function saveProfile(){ api("/api/profile",{method:"POST",body:JSON.stringify(collectProfile(),null,2)}).then(r=>flash("pf-saved",r.ok)); }
+
+// ---- tracks (friendly: keywords + industry chips -> auto regex, read-only) ----
+const INDUSTRIES = { hardware:"hardware|firmware|embedded|mechanical|electrical|\\bplc\\b|\\bscada\\b", manufacturing:"manufactur|\\bplant\\b|assembly line|machining|\\bcnc\\b", "clinical/health":"clinical|\\bnurse\\b|\\bpatient\\b|\\bgmp\\b|iso 13485", sales:"\\bsales\\b|account (executive|manager)|business development|pre.?sales", marketing:"marketing|\\bseo\\b|social media", defense:"defense|\\bdod\\b|security clearance|aerospace", food:"\\bfood\\b|restaurant|culinary|grocery" };
+const LEVELS = ["any","lead","manager","senior manager","director"];
+function deriveRegex(t){ const inc=(t.keywords||[]).map(k=>k.toLowerCase().replace(/[^a-z0-9 +/]/g,"").trim()).filter(Boolean).join("|"); const exc=(t.exclude||[]).map(i=>INDUSTRIES[i]).filter(Boolean).join("|"); return {titleInclude:inc,titleExclude:exc}; }
+function addTrack(t={}){ const d=document.createElement("div"); d.className="item"; const chips=Object.keys(INDUSTRIES).map(i=>`<span class="chip ${(t.exclude||[]).includes(i)?"on":""}" data-ind="${i}">${i}</span>`).join("");
+  d.innerHTML=`<span class="del" role="button" tabindex="0" aria-label="Remove" onclick="this.parentNode.remove()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.parentNode.remove()}">✕</span>
+    <label>Track name</label><div class="fh">a name for this saved search, e.g. "Software Engineer" or "Product roles"</div><input class="t-label" value="${esc(t.label)}" placeholder="Software Engineer"><input type="hidden" class="t-id" value="${esc(t.id)}">
+    <label>Keywords</label><div class="fh">Titles to search for, comma-separated. Matched as plain text, case-insensitive; symbols like # . / are ignored (so "C#" matches on "c"). A few good titles are enough, the engine reads every JD.</div><textarea class="t-keywords">${esc((t.keywords||[]).join(", "))}</textarea>
+    <label>Angle (optional)</label><div class="fh">One line: what this track emphasizes. Fed to the resume writer so the summary and bullets lean the right way.</div><input class="t-angle" value="${esc(t.angle||"")}" placeholder="e.g. hands-on backend, scaling services">
+    <label>Exclude industries</label><div class="fh">Click to drop roles from fields you don't want.</div><div class="chips t-chips">${chips}</div>
+    <div class="grid3"><div><label>Seniority ceiling</label><select class="t-level">${LEVELS.map(l=>`<option ${t.levelCeiling===l?"selected":""}>${l}</option>`).join("")}</select></div><div><label>Min salary ($)</label><div class="fh">roles below this are dropped; unstated kept</div><input class="t-salary" type="number" value="${t.salaryFloor||0}"></div><div><label>Show top</label><input class="t-topn" type="number" value="${t.topN||20}"></div></div>
+    <label style="text-transform:none"><input type="checkbox" class="t-enabled" style="width:auto" ${t.enabled!==false?"checked":""}> enabled</label>
+    <details><summary>Advanced — auto-generated title filters (read-only)</summary><label>Title include</label><input class="t-inc" readonly><label>Title exclude</label><input class="t-exc" readonly></details>`;
+  $("tr-tracks").appendChild(d);
+  d.querySelectorAll(".t-chips .chip").forEach(c=>{ c.setAttribute("role","button"); c.tabIndex=0; c.setAttribute("aria-pressed",c.classList.contains("on")?"true":"false"); const act=()=>{ c.classList.toggle("on"); c.setAttribute("aria-pressed",c.classList.contains("on")?"true":"false"); syncRegex(d); }; c.onclick=act; c.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); act(); } }; });
+  d.querySelector(".t-keywords").oninput=()=>syncRegex(d);
+  syncRegex(d);
+}
+function syncRegex(d){ const t={keywords:d.querySelector(".t-keywords").value.split(",").map(x=>x.trim()).filter(Boolean), exclude:[...d.querySelectorAll(".t-chips .chip.on")].map(c=>c.dataset.ind)}; const r=deriveRegex(t); d.querySelector(".t-inc").value=r.titleInclude; d.querySelector(".t-exc").value=r.titleExclude; }
+function fillTracks(t){ tracks=t; const loc=t.location||{}; $("tr-metro").value=(loc.metroKeywords||[]).join(", "); $("tr-remoteOk").checked=loc.remoteOk!==false; $("tr-excludeForeign").checked=loc.excludeForeign!==false; $("tr-tracks").innerHTML=""; (t.tracks||[]).forEach(addTrack); refreshRunUI(); }
+function collectTracks(){ const t={location:{remoteOk:$("tr-remoteOk").checked,excludeForeign:$("tr-excludeForeign").checked,metroKeywords:$("tr-metro").value.split(",").map(x=>x.trim()).filter(Boolean)},tracks:[]}; [...$("tr-tracks").children].forEach((d,ti)=>{ const g=c=>d.querySelector(c).value.trim(); const ex=[...d.querySelectorAll(".t-chips .chip.on")].map(c=>c.dataset.ind); const kws=g(".t-keywords").split(",").map(x=>x.trim()).filter(Boolean); let label=g(".t-label"); if(!label&&!kws.length)return; /* skip an empty track row */ label=label||kws[0]||("Track "+(ti+1)); const id=g(".t-id")||label.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,24)||("track"+(ti+1)); t.tracks.push({id,label,enabled:d.querySelector(".t-enabled").checked,angle:g(".t-angle"),keywords:kws,exclude:ex,titleInclude:d.querySelector(".t-inc").value,titleExclude:d.querySelector(".t-exc").value,levelCeiling:d.querySelector(".t-level").value,salaryFloor:Number(d.querySelector(".t-salary").value)||0,topN:Number(d.querySelector(".t-topn").value)||20}); }); return t; }
+function saveTracks(){ const t=collectTracks(); api("/api/tracks",{method:"POST",body:JSON.stringify(t,null,2)}).then(r=>{flash("tr-saved",r.ok); api("/api/tracks").then(x=>{ tracks=x; fillTracks(x); refreshRunUI(); }); }); }
+function flash(id,ok){ $(id).textContent=ok?"saved ✓":"error"; setTimeout(()=>$(id).textContent="",2000); }
+
+// ---- search / generate ----
+function refreshRunUI(){ const ts=(tracks.tracks||[]).filter(t=>t.enabled!==false); $("runbtns").innerHTML=ts.length?ts.map(t=>`<button class="btn primary" onclick="runTrack('${t.id}')">Run ${esc(t.label)}</button>`).join(""):"<span class='muted'>No enabled tracks. Add one in Setup.</span>"; $("gen-track").innerHTML=ts.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join(""); if($("dig-track")) $("dig-track").innerHTML='<option value="">All tracks</option>'+ts.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join(""); }
+let streaming=false;
+function stream(url,payload){ const log=m=>{$("log").textContent+=m+"\n"; $("log").scrollTop=$("log").scrollHeight;}; if(streaming){ log("(a run is already in progress, let it finish first)"); return; } streaming=true; $("log").textContent=""; const finish=()=>{streaming=false;}; fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)}).then(res=>{ const rd=res.body.getReader(),dec=new TextDecoder(); let buf=""; (function pump(){ rd.read().then(({done,value})=>{ if(done){log("done"); finish(); return;} buf+=dec.decode(value,{stream:true}); const parts=buf.split("\n\n"); buf=parts.pop(); for(const ev of parts){ const m=ev.match(/data: (.*)$/m); if(m){ try{ const v=JSON.parse(m[1]); if(typeof v==="string")log(v); else if(v.code!=null)log("exit "+v.code); }catch(e){} } } pump(); }); })(); }).catch(e=>{ log("ERROR: "+e.message); finish(); }); }
+function runTrack(id){ document.querySelector('nav button[data-tab="search"]').click(); stream("/api/run",{track:id}); }
+function generate(){ const url=$("gen-url").value.trim(); if(!url){ $("gen-url").focus(); document.querySelector('nav button[data-tab="search"]').click(); $("log").textContent="Paste a posting URL first."; return; } document.querySelector('nav button[data-tab="search"]').click(); stream("/api/generate",{url,track:$("gen-track").value}); }
+
+// ---- tracker ----
+let ROWS=[], rosterGen=""; const ts={q:"",track:"all",type:"all",wt:"all",minfit:0,newOnly:false,hideApplied:false,onlyRes:false,onlyStar:false,showHidden:false,sortk:"fit",dir:-1};
+function loadTracker(){ api("/api/results").then(d=>{ status=d.status||{}; ROWS=[]; rosterGen=""; for(const [t,src] of Object.entries(d.roster||{})){ if(src.generated&&!rosterGen)rosterGen=src.generated; (src.roles||[]).forEach(r=>ROWS.push({...r,track:t.toUpperCase(),trackId:t})); } const trks=[...new Set(ROWS.map(r=>r.track))]; $("trk-trackSeg").innerHTML=`<button data-v="all" class="on">All</button>`+trks.map(t=>`<button data-v="${esc(t)}">${esc(t)}</button>`).join(""); $("trk-trackSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("trk-trackSeg").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");ts.track=b.dataset.v;renderTracker();}); renderTracker(); }); }
+function renderTrackerHeader(){ const trks=[...new Set(ROWS.map(r=>r.track))]; const mk=(l,v)=>`<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`; let html=""; for(const t of trks) html+=mk(t+" roles", ROWS.filter(r=>r.track===t).length); html+=mk("new", ROWS.filter(r=>r.isNew).length)+mk("applied", ROWS.filter(isApplied).length)+mk("with resume", ROWS.filter(r=>r.resumeFile).length); $("trk-stats").innerHTML=html; $("trk-sub").textContent=`${ROWS.length} role${ROWS.length===1?"":"s"}, kept across days`+(rosterGen?` · last run ${rosterGen}`:"")+". ★ = interested, ✓ = applied, ✕ = hide."; }
+const stKey=r=>r.key||(r.company+"|"+r.title).toLowerCase().replace(/[^a-z0-9]+/g,"");
+const safeHref=u=>/^https?:\/\//i.test(String(u||""))?esc(u):""; // only http(s) job links become clickable; never javascript:
+const isApplied=r=>{const s=status[stKey(r)]||{}; return r.applied||s.applied;};
+function passes(r){ const s=status[stKey(r)]||{}, type=r.staff?"staffing":"direct"; if(!ts.showHidden&&s.hidden)return false; if(ts.track!=="all"&&r.track!==ts.track)return false; if(ts.type!=="all"&&type!==ts.type)return false; if(ts.wt!=="all"&&(r.worktype||"")!==ts.wt)return false; if(ts.minfit>0&&r.fit!=null&&r.fit<ts.minfit)return false; /* null-fit (on-demand generated) rows always show */ if(ts.newOnly&&!r.isNew)return false; if(ts.hideApplied&&isApplied(r))return false; if(ts.onlyRes&&!r.resumeFile)return false; if(ts.onlyStar&&!s.starred)return false; if(ts.q){const h=(r.title+" "+r.company+" "+r.location).toLowerCase(); if(!h.includes(ts.q.toLowerCase()))return false;} return true; }
+function renderTracker(){ renderTrackerHeader(); let rows=ROWS.filter(passes); const k=ts.sortk,d=ts.dir; rows.sort((a,b)=>{let x=a[k],y=b[k]; if(k==="fit"||k==="salaryMax"){return((+x||0)-(+y||0))*d;} x=String(x||"").toLowerCase();y=String(y||"").toLowerCase();return x<y?-d:x>y?d:0;}); rows.sort((a,b)=>((status[stKey(b)]||{}).starred?1:0)-((status[stKey(a)]||{}).starred?1:0));
+  $("trk-count").textContent=rows.length?"· "+rows.length:""; const tb=$("trk-rows"); if(!rows.length){tb.innerHTML='<tr><td colspan=12 class="muted">No roles match.</td></tr>';return;}
+  tb.innerHTML=rows.map(r=>{ const k=stKey(r),s=status[k]||{},ap=isApplied(r); const meta=[r.worktype,r.semantic!=null?("sem "+r.semantic):""].filter(Boolean).join(" · "); const flags=[...(r.staff?["STAFFING"]:[]),...(r.ghost||[])]; const notesHtml=esc(meta)+(flags.length?(meta?"<br>":"")+flags.map(f=>`<span class="flag">${esc(f)}</span>`).join(""):""); const res=r.resumeFile?`<a href="/resumes/${encodeURIComponent(r.resumeFile)}" target="_blank">open ↗</a>`:'<span class="muted">—</span>';
+    return `<tr class="${s.starred?"picked ":""}${ap?"appliedRow":""}"><td><div class="acts"><span class="star ${s.starred?"on":""}" role="button" tabindex="0" aria-pressed="${s.starred?"true":"false"}" aria-label="Toggle interested: ${esc(r.title)}" data-k="${esc(k)}" data-a="starred">${s.starred?"★":"☆"}</span><span class="app ${ap?"on":""}" role="button" tabindex="0" aria-pressed="${ap?"true":"false"}" aria-label="Toggle applied: ${esc(r.title)}" data-k="${esc(k)}" data-a="applied">✓</span><span class="hide" role="button" tabindex="0" aria-label="Hide role: ${esc(r.title)}" data-k="${esc(k)}" data-a="hidden">✕</span></div></td><td><b>${r.fit!=null?r.fit+"%":"—"}</b><div class="fitbar" style="width:${Math.max(4,(r.fit||0))*.6}px"></div></td><td><span class="track">${esc(r.track)}</span></td><td class="muted">${notesHtml}</td><td>${r.salaryMax?"$"+Math.round(r.salaryMax/1000)+"k":""}</td><td>${esc(r.src||"")}</td><td class="tt">${safeHref(r.url)?`<a href="${safeHref(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}${ap?'<span class="badge b-app">applied</span>':''}</td><td>${esc(r.company)}</td><td>${esc(r.location)}</td><td>${r.firstSeen?(r.isNew?'<span class="badge b-new">new</span>':`<span class="seen">${esc(r.firstSeen)}</span>`):''}</td><td>${res}</td><td>${safeHref(r.url)?`<a href="${safeHref(r.url)}" target="_blank" rel="noopener">apply ↗</a>`:""}</td></tr>`;
+  }).join("");
+  tb.querySelectorAll(".acts span").forEach(sp=>{ const act=()=>toggle(sp.dataset.k,sp.dataset.a); sp.onclick=act; sp.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); act(); } }; });
+}
+function toggle(key,attr){ const cur=(status[key]||{})[attr]; const set={}; set[attr]=!cur; api("/api/status",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key,set})}).then(()=>{ status[key]=status[key]||{}; if(!cur)status[key][attr]=true; else delete status[key][attr]; renderTracker(); }); }
+$("trk-q").oninput=e=>{ts.q=e.target.value;renderTracker();};
+$("trk-minfit").oninput=e=>{ts.minfit=+e.target.value;$("trk-minfitv").textContent=e.target.value;renderTracker();};
+function trkSeg(id,prop){ const bs=$(id).querySelectorAll("button"); bs.forEach(b=>{ b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false"); b.onclick=()=>{ bs.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false");}); b.classList.add("on"); b.setAttribute("aria-pressed","true"); ts[prop]=b.dataset.v; renderTracker(); }; }); }
+trkSeg("trk-typeSeg","type"); trkSeg("trk-wtSeg","wt");
+for(const [id,prop] of [["trk-newOnly","newOnly"],["trk-hideApplied","hideApplied"],["trk-onlyRes","onlyRes"],["trk-onlyStar","onlyStar"],["trk-showHidden","showHidden"]]) $(id).onchange=e=>{ts[prop]=e.target.checked;renderTracker();};
+document.querySelectorAll("#trk-tbl th[data-k]").forEach(th=>{ th.tabIndex=0; th.setAttribute("role","button"); const act=()=>{const k=th.dataset.k; if(ts.sortk===k)ts.dir*=-1; else{ts.sortk=k;ts.dir=(k==="fit"||k==="salaryMax")?-1:1;} renderTracker();}; th.onclick=act; th.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); act(); } }; });
+
+// boot
+api("/api/profile").then(p=>{ profileIsSample=!!(p&&p._sample); fillProfile(p||{}); }); api("/api/tracks").then(fillTracks); loadPaths();
+</script>
+</body>
+</html>

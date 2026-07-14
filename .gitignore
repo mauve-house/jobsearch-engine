@@ -1,0 +1,10 @@
+# never commit secrets or personal data
+.env
+config/user/
+workspace/
+node_modules/
+data/
+*.log
+# generated resumes / tracker (in case a user points them inside the repo)
+resumes/
+tracker.csv
